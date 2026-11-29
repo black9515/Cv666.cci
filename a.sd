@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CV666 - Game Lobby</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --card-bg: #161b22;
+            --gold: #f5b041;
+            --gold-gradient: linear-gradient(135deg, #f5b041, #d4ac0d);
+            --green: #2ecc71;
+            --text-main: #ffffff;
+            --text-muted: #8b949e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding-bottom: 75px;
+            max-width: 480px;
+            margin: 0 auto;
+            border-left: 1px solid #21262d;
+            border-right: 1px solid #21262d;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: #161b22;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .wallet-box {
+            display: flex;
+            align-items: center;
+            background: #0d1117;
+            padding: 4px 6px 4px 12px;
+            border-radius: 20px;
+            border: 1px solid #30363d;
+            gap: 8px;
+        }
+
+        .balance {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .btn-deposit {
+            background: var(--gold-gradient);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Marquee Notice */
+        .notice-bar {
+            background: #1f242d;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #e6edf3;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .notice-icon {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* Promo Banner */
+        .banner-container {
+            padding: 12px 15px;
+        }
+
+        .banner {
+            background: linear-gradient(120deg, #1a2a6c, #b21f1f, #fdbb2d);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .banner h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .banner p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+
+        .banner-btn {
+            background: #fff;
+            color: #b21f1f;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 10px;
+            padding: 5px 15px 15px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-tab {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid #30363d;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cat-tab.active {
+            background: var(--gold-gradient);
+            color: #000;
+            border-color: var(--gold);
+        }
+
+        /* Game Grid */
+        .section-title {
+            padding: 0 15px 10px;
+            font-size: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 0 15px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #30363d;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .game-card:active {
+            transform: scale(0.95);
+        }
+
+        .game-thumb {
+            height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            position: relative;
+        }
+
+        .hot-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .game-name {
+            padding: 8px 4px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #1c2128;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background: #161b22;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            border-top: 1px solid #30363d;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 11px;
+            cursor: pointer;
+            gap: 3px;
+        }
+
+        .nav-item.active {
+            color: var(--gold);
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+        /* Deposit Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 300;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #161b22;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 18px 18px 0 0;
+            padding: 20px 18px 26px;
+            border-top: 2px solid var(--gold);
+            animation: slideUp 0.25s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h3 {
+            font-size: 17px;
+            color: var(--gold);
+        }
+
+        .close-btn {
+            background: #21262d;
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .method-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .method-card {
+            background: #0d1117;
+            border: 1.5px solid #30363d;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .method-card.active {
+            border-color: var(--gold);
+            background: rgba(245, 176, 65, 0.12);
+            color: var(--gold);
+        }
+
+        .amount-presets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .preset-btn {
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: #fff;
+            padding: 8px 4px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .preset-btn:active {
+            border-color: var(--gold);
+        }
+
+        .amount-input {
+            width: 100%;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #fff;
+            padding: 11px 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        .amount-input:focus {
+            border-color: var(--gold);
+        }
+
+        .confirm-deposit-btn {
+            width: 100%;
+            background: var(--gold-gradient);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Simple Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 220px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 25px;
+            padding: 10px 16px;
+            position: fixed;
+            z-index: 400;
+            left: 50%;
+            bottom: 85px;
+            transform: translateX(-50%);
+            font-size: 13px;
+            border: 1px solid var(--gold);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.3s, fadeout 0.3s 2s;
+        }
+
+        @keyframes fadein { from {bottom: 60px; opacity: 0;} to {bottom: 85px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 85px; opacity: 1;} to {bottom: 60px; opacity: 0;} }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header>
+        <div class="logo">CV666</div>
+        <div class="wallet-box">
+            <span class="balance">৳ <span id="user-balance">0.00</span></span>
+            <button class="btn-deposit" onclick="openDepositModal()">+ Deposit</button>
+        </div>
+    </header>
+
+    <!-- Notice Bar -->
+    <div class="notice-bar">
+        <span class="notice-icon">📢</span>
+        <marquee scrollamount="4">স্বাগতম CV666-এ! প্রথম ডিপোজিটে পাচ্ছেন ১০০% ওয়েলকাম বোনাস। ২৪/৭ দ্রুত ডিপোজিট ও উইথড্র সুবিধা।</marquee>
+    </div>
+
+    <!-- Promo Banner -->
+    <div class="banner-container">
+        <div class="banner">
+            <h2>১০০% ওয়েলকাম বোনাস!</h2>
+            <p>আজই আপনার প্রথম ডিপোজিট করুন এবং জিতে নিন দ্বিগুণ খেলার সুযোগ।</p>
+            <button class="banner-btn" onclick="openDepositModal()">এখনই নিন</button>
+        </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="categories">
+        <div class="cat-tab active" onclick="filterGames('all', this)">🔥 সব গেম</div>
+        <div class="cat-tab" onclick="filterGames('crash', this)">🚀 ক্র্যাশ</div>
+        <div class="cat-tab" onclick="filterGames('slots', this)">🎰 স্লটস</div>
+        <div class="cat-tab" onclick="filterGames('cards', this)">🃏 কার্ড</div>
+    </div>
+
+    <!-- Game Grid Section -->
+    <div class="section-title">⭐ জনপ্রিয় গেমসমূহ</div>
+    <div class="game-grid" id="game-grid">
+        <div class="game-card" data-cat="crash" onclick="openGame('Aviator')">
+            <div class="game-thumb" style="background: linear-gradient(135deg, #4b134f, #c94b4b);">
+                ✈️ <span class="hot-badge">HOT</span>
+            </div>
+            <div class="game-name">Aviator</div>
+        </div>
+
+        <div class="game-card" data-cat="slots" onclick="openGame('Super Ace')">
+            <div class="game-thumb" style="background: linear-gradient(135deg, #134e5e, #71b280);">
+                ♠️ <span class="hot-badge">HOT</span>
+            </div>
+            <div class="game-name">Super Ace</div>
+        </div>
+
+        <div class="game-card" data-cat="crash" onclick="openGame('Mines')">
+            <div class="game-thumb" style="background: linear-gradient(135deg, #0f2027, #2c5364);">
+                💣
+            </div>
+            <div class="game-name">Mines</div>
+        </div>
+
+        <div class="game-card" data-cat="slots" onclick="openGame('Fortune Gems')">
+            <div class="game-thumb" style="background: linear-gradient(135deg, #8e2de2, #4a00e0);">
+                💎 <span class="hot-badge">NEW</span>
+            </div>
+            <div class="game-name">Fortune Gems</div>
+        </div>
+
+        <div class="game-card" data-cat="cards" onclick="openGame('Teen Patti')">
+            <div class="game-thumb" style="background: linear-gradient(135deg, #b21f1f, #fdbb2d);">
+                🃏
+            </div>
+            <div class="game-name">Teen Patti</div>
+        </div>
+
+        <div class="game-card" data-cat="slots" onclick="openGame('Sweet Bonanza')">
+            <div class="game-thumb" style="background: linear-gradient(135deg, #ff512f, #dd2476);">
+                🍭
+            </div>
+            <div class="game-name">Sweet Bonanza</div>
+        </div>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div class="modal-overlay" id="deposit-modal" onclick="closeModalOutside(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>💰 দ্রুত ডিপোজিট করুন</h3>
+                <button class="close-btn" onclick="closeDepositModal()">✕</button>
+            </div>
+
+            <span class="method-label">পেমেন্ট মেথড বেছে নিন:</span>
+            <div class="payment-methods">
+                <div class="method-card active" onclick="selectMethod(this, 'bKash')">🌸 bKash</div>
+                <div class="method-card" onclick="selectMethod(this, 'Nagad')">🔥 Nagad</div>
+            </div>
+
+            <span class="method-label">পরিমাণ নির্বাচন করুন (৳):</span>
+            <div class="amount-presets">
+                <button class="preset-btn" onclick="setAmount(200)">৳ 200</button>
+                <button class="preset-btn" onclick="setAmount(500)">৳ 500</button>
+                <button class="preset-btn" onclick="setAmount(1000)">৳ 1000</button>
+                <button class="preset-btn" onclick="setAmount(5000)">৳ 5000</button>
+            </div>
+
+            <input type="number" id="deposit-amount" class="amount-input" placeholder="টাকার পরিমাণ লিখুন (যেমন: 500)" value="500">
+            <button class="confirm-deposit-btn" onclick="confirmDeposit()">ডিপোজিট নিশ্চিত করুন</button>
+        </div>
+    </div>
+
+    <!-- Toast Message -->
+    <div id="toast"></div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchNav(this, 'হোম পেজ')">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="switchNav(this, 'প্রোমোশন')">
+            <span class="nav-icon">🎁</span>
+            <span>Promo</span>
+        </div>
+        <div class="nav-item" onclick="switchNav(this, 'ইনভাইট ও আর্ন')">
+            <span class="nav-icon">👥</span>
+            <span>Invite</span>
+        </div>
+        <div class="nav-item" onclick="openDepositModal()">
+            <span class="nav-icon">💳</span>
+            <span>Wallet</span>
+        </div>
+        <div class="nav-item" onclick="switchNav(this, 'প্রোফাইল')">
+            <span class="nav-icon">👤</span>
+            <span>Profile</span>
+        </div>
+    </nav>
+
+    <script>
+        let currentBalance = 0;
+        let selectedMethod = 'bKash';
+
+        function filterGames(category, element) {
+            document.querySelectorAll('.cat-tab').forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+
+            const cards = document.querySelectorAll('.game-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-cat') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function switchNav(element, tabName) {
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            element.classList.add('active');
+            showToast(tabName + ' ওপেন হয়েছে');
+        }
+
+        function openGame(gameName) {
+            showToast(gameName + ' লোড হচ্ছে...');
+        }
+
+        function openDepositModal() {
+            document.getElementById('deposit-modal').classList.add('show');
+        }
+
+        function closeDepositModal() {
+            document.getElementById('deposit-modal').classList.remove('show');
+        }
+
+        function closeModalOutside(event) {
+            if (event.target.id === 'deposit-modal') {
+                closeDepositModal();
+            }
+        }
+
+        function selectMethod(element, method) {
+            document.querySelectorAll('.method-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+            selectedMethod = method;
+        }
+
+        function setAmount(val) {
+            document.getElementById('deposit-amount').value = val;
+        }
+
+        function confirmDeposit() {
+            const inputVal = parseFloat(document.getElementById('deposit-amount').value);
+            if (!inputVal || inputVal <= 0) {
+                showToast('সঠিক পরিমাণ লিখুন!');
+                return;
+            }
+            currentBalance += inputVal;
+            document.getElementById('user-balance').innerText = currentBalance.toFixed(2);
+            closeDepositModal();
+            showToast(selectedMethod + ' দিয়ে ৳' + inputVal + ' যোগ হয়েছে!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.innerText = msg;
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2300);
+        }
+    </script>
+</body>
+</html>
