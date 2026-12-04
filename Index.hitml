@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cv666 ড্যাশবোর্ড</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d2b2b;
+      color: #ffffff;
+      padding-bottom: 75px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #133d3d;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      font-size: 18px;
+      font-weight: bold;
+      color: #f5b700;
+    }
+    .btn-login {
+      background: #1f6f6f;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-reg {
+      background: #f5b700;
+      color: #111;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .notice {
+      background: #0a2222;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: #a8e6cf;
+      border-bottom: 1px solid #1a4747;
+    }
+    .banner {
+      margin: 12px;
+      padding: 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #165b53, #0b3535);
+      border: 1px solid #f5b700;
+    }
+    .banner h3 { margin: 0 0 6px; color: #f5b700; }
+    .banner p { margin: 0 0 12px; font-size: 13px; }
+    .banner button {
+      background: #f5b700;
+      color: #111;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
+    .tab {
+      flex: 1;
+      background: #143939;
+      padding: 10px;
+      text-align: center;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid #225959;
+    }
+    .tab.active {
+      background: #1d5c5c;
+      border-color: #f5b700;
+      color: #f5b700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 0 12px;
+    }
+    .card {
+      background: linear-gradient(180deg, #1a4d4d, #113030);
+      border-radius: 10px;
+      padding: 24px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      background: #091f1f;
+      padding: 12px 0;
+      border-top: 1px solid #1d4e4e;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">CV666</div>
+    <div>
+      <button class="btn-login">Login</button>
+      <button class="btn-reg">Register</button>
+    </div>
+  </div>
+
+  <div class="notice">📢 স্বাগতম! এখানে আপনার গুরুত্বপূর্ণ আপডেট বা নোটিস দেখা যাবে।</div>
+
+  <div class="banner">
+    <h3>দৈনিক হিসাব ও ড্যাশবোর্ড</h3>
+    <p>আপনার সব আইটেম ও তথ্য এক জায়গায় সাজিয়ে রাখুন।</p>
+    <button>শুরু করুন &gt;</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">ALL ITEMS</div>
+    <div class="tab">FAVORITES</div>
+    <div class="tab">HISAB</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">আইটেম ১</div>
+    <div class="card">আইটেম ২</div>
+    <div class="card">আইটেম ৩</div>
+    <div class="card">আইটেম ৪</div>
+    <div class="card">আইটেম ৫</div>
+    <div class="card">আইটেম ৬</div>
+  </div>
+
+  <div class="bottom-nav">
+    <span>Home</span>
+    <span>Promo</span>
+    <span>Invite</span>
+    <span>Reward</span>
+    <span>Member</span>
+  </div>
+</body>
+</html>
